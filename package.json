@@ -1,0 +1,23 @@
+{
+  "name": "marketing-content-dashboard",
+  "version": "1.0.0",
+  "description": "Marketing content dashboard with Framer CMS integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "marketing",
+    "content",
+    "framer",
+    "cms",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

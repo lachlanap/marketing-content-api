@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Content Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Marketing Content Dashboard</h1>
+
+        <div class="content-form">
+            <h2>Create New Content</h2>
+            <form id="contentForm">
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Enter content title">
+                </div>
+
+                <div class="form-group">
+                    <label for="slug">Slug *</label>
+                    <input type="text" id="slug" name="slug" required placeholder="url-friendly-slug">
+                    <small>Auto-generates from title, but you can customize it</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Content *</label>
+                    <textarea id="content" name="content" required placeholder="Enter your marketing content here..." rows="8"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="readingTime">Reading Time (minutes) *</label>
+                        <input type="number" id="readingTime" name="readingTime" required placeholder="5" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="featured">Featured</label>
+                        <div class="toggle-wrapper">
+                            <input type="checkbox" id="featured" name="featured" class="toggle-input">
+                            <label for="featured" class="toggle-label">
+                                <span class="toggle-button"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Featured Image (optional)</label>
+                    <div id="imageDropZone" class="image-drop-zone">
+                        <p>Drag & Drop image here or click to browse</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">Publish Content</button>
+            </form>
+        </div>
+
+        <div class="content-list">
+            <h2>Published Content</h2>
+            <div class="api-info">
+                <p><strong>API Endpoint:</strong> <code id="apiEndpoint">http://localhost:3000/api/content</code></p>
+                <button id="copyApiBtn" class="copy-btn">Copy URL</button>
+            </div>
+            <div id="publishedContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
